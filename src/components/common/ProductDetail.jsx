@@ -37,6 +37,7 @@ function NylonDetails({ description }) {
 
 export default function ProductDetail({ product }) {
   const displayImage = product.detailImage || product.image;
+  const objectPositionClass = product.id === 'fiberglass-mesh' ? 'object-top' : '';
 
   const showNylonNet = product.id === 'ss-304-anti-bird-spikes';
 
@@ -72,7 +73,7 @@ export default function ProductDetail({ product }) {
             <img
               src={displayImage}
               alt={product.name}
-              className="block w-full max-w-full aspect-[4/3] object-cover"
+              className={`block w-full max-w-full aspect-[4/3] object-cover ${objectPositionClass}`.trim()}
               fetchPriority="high"
               decoding="async"
             />

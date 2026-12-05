@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
+import BackButton from '../common/BackButton';
 
 /**
  * Vertical Product Gallery for Plumbing Categories.
@@ -8,7 +8,7 @@ import { ArrowLeft } from 'lucide-react';
  *  - Product description directly underneath (4 lines of text on desktop)
  *  - Subtle divider and whitespace before next product
  */
-export default function PlumbingCategoryGallery({ category, onBack }) {
+export default function PlumbingCategoryGallery({ category }) {
   if (!category) return null;
 
   const products = category.products || [];
@@ -17,14 +17,7 @@ export default function PlumbingCategoryGallery({ category, onBack }) {
     <div className="w-full">
       {/* Top Back Navigation Button */}
       <div className="mb-6 sm:mb-8 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-navy-900 border border-slate-200/80 shadow-sm hover:bg-slate-50 hover:border-slate-300 font-semibold text-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-        >
-          <ArrowLeft size={16} />
-          <span>Back to Categories</span>
-        </button>
+        <BackButton label="" />
       </div>
 
       {/* Category Header */}

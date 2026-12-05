@@ -1,5 +1,4 @@
-
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
@@ -7,180 +6,76 @@ import MissionSection from './components/sections/MissionSection';
 import AboutSection from './components/sections/AboutSection';
 import SolutionsSection from './components/sections/SolutionsSection';
 import InquirySection from './components/sections/InquirySection';
-import ContactSection from './components/sections/ContactSection';
 import ProductView from './components/sections/ProductView';
 import { divisions } from './data/solutions';
-
-// Read the current view from the browser URL
-function readRouteFromHash() {
-  const hash = window.location.hash.slice(1);
-
-  // Product view: #product/product-id
-  if (hash.startsWith('product/')) {
-    const id = decodeURIComponent(hash.slice(8));
-
-    const exists = divisions.some((division) => division.id === id);
-
-    if (exists) {
-      return { solution: id, section: null };
-    }
-
-    return { solution: null, section: 'solutions' };
-  }
-
-  // Homepage sections
-  const sections = [
-    'home',
-    'about',
-    'mission',
-    'solutions',
-    'inquiry',
-    'contact'
-  ];
-
-  return {
-    solution: null,
-    section: sections.includes(hash) ? hash : null
-  };
-}
+import { useRoute, navigate, openDivision } from './router';
 
 export default function App() {
-  // Initialize the selected view from the URL
-  const [initialRoute] = useState(readRouteFromHash);
+  const { hash, route } = useRoute();
+  const smoothNext = useRef(false);
 
-  const [selectedId, setSelectedId] = useState(
-    initialRoute.solution
-  );
+  const division =
+    route.type === 'division'
+      ? divisions.find((d) => d.id === route.divisionId)
+      : null;
 
-  const pendingScroll = useRef(initialRoute.section);
-
-  const selected = divisions.find(
-    (division) => division.id === selectedId
-  );
-
-  // Browser Back / Forward navigation
+  // Scroll after every navigation: top for product screens, the requested
+  // section for home screens. Smooth only for in-page navbar jumps.
   useEffect(() => {
-    const previousRestoration = window.history.scrollRestoration;
+    const behavior = smoothNext.current ? 'smooth' : 'instant';
+    smoothNext.current = false;
 
-    window.history.scrollRestoration = 'manual';
-
-    const onPop = () => {
-      const route = readRouteFromHash();
-
-      pendingScroll.current = route.section;
-
-      setSelectedId(route.solution);
-
-      // Return to the top if the URL has no recognized section
-      if (!route.solution && !route.section) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-    };
-
-    window.addEventListener('popstate', onPop);
-
-    return () => {
-      window.removeEventListener('popstate', onPop);
-      window.history.scrollRestoration = previousRestoration;
-    };
-  }, []);
-
-  // Restore scroll position after switching views or refreshing
-  // Restore the correct view after refresh or navigation
-  useEffect(() => {
-    if (selectedId) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    if (division) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
 
-    const sectionId = pendingScroll.current;
+    const section = route.section;
+    if (!section || section === 'home') {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
 
-    if (!sectionId) return;
-
-    // Wait until the page sections are rendered
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.getElementById(sectionId)?.scrollIntoView({
-          behavior: 'auto',
-          block: 'start',
-        });
-
-        pendingScroll.current = null;
-      });
+    // Wait for the home sections to be rendered
+    const raf = requestAnimationFrame(() => {
+      document.getElementById(section)?.scrollIntoView({ behavior, block: 'start' });
     });
-  }, [selectedId]);
+    return () => cancelAnimationFrame(raf);
+  }, [hash]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Open a particular product
-  const selectSolution = (id) => {
-    window.history.pushState(
-      { solution: id },
-      '',
-      `#product/${encodeURIComponent(id)}`
-    );
-
-    setSelectedId(id);
-  };
-
-  // Return to homepage and navigate to the requested section
-  const leaveProductView = (sectionId) => {
-    pendingScroll.current = sectionId;
-
-    window.history.pushState(
-      { section: sectionId },
-      '',
-      `#${sectionId}`
-    );
-
-    setSelectedId(null);
-  };
-
-  // Navbar navigation
+  // Navbar link: go to a home section (from anywhere)
   const goTo = (id) => {
-    if (selectedId) {
-      leaveProductView(id);
+    const target = `#${id}`;
+    if (target === hash) {
+      // Same destination: just scroll, no duplicate history entry
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
-
-    window.history.pushState(
-      { section: id },
-      '',
-      `#${id}`
-    );
-
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: 'smooth' });
+    smoothNext.current = !division;
+    navigate(target);
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#fafafa] text-slate-800 antialiased font-sans selection:bg-gold-500 selection:text-slate-900 overflow-x-hidden">
-
+    <div className="relative min-h-screen flex flex-col bg-[#fafafa] text-slate-800 antialiased font-sans selection:bg-gold-500 selection:text-slate-900 overflow-x-clip">
       <Navbar
         onNavigate={goTo}
-        onSelectSolution={selectSolution}
-        inProductView={!!selected}
+        onSelectSolution={openDivision}
+        inProductView={!!division}
       />
 
       <main className="flex-1">
-        {selected ? (
+        {division ? (
           <>
-            <ProductView
-              key={selected.id}
-              division={selected}
-            />
-
-            <InquirySection
-              solutionName={selected.shortName}
-            />
+            <ProductView key={division.id} division={division} route={route} />
+            <InquirySection solutionName={division.shortName} />
           </>
         ) : (
           <>
             <Hero />
             <AboutSection />
             <MissionSection />
-            <SolutionsSection onSelect={selectSolution} />
+            <SolutionsSection onSelect={openDivision} />
             <InquirySection />
-            <ContactSection />
           </>
         )}
       </main>

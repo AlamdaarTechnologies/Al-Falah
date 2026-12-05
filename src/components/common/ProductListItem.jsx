@@ -8,6 +8,7 @@ import { ArrowRight } from 'lucide-react';
  */
 export default function ProductListItem({ product, onSelect, priority = false }) {
   const open = () => onSelect(product.id);
+  const objectPositionClass = product.id === 'fiberglass-mesh' ? 'object-top' : '';
 
   return (
     <article
@@ -28,7 +29,7 @@ export default function ProductListItem({ product, onSelect, priority = false })
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className={`absolute inset-0 h-full w-full object-cover ${objectPositionClass} transition-transform duration-500 group-hover:scale-105`.trim()}
       />
 
       {/* Gradient keeps the title legible on any image */}

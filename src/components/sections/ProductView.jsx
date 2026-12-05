@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import BackButton from '../common/BackButton';
 import ProductListItem from '../common/ProductListItem';
 import ProductDetail from '../common/ProductDetail';
 import ProductSections from '../common/ProductSections';
@@ -12,8 +11,8 @@ import PlumbingCategoryGallery from './PlumbingCategoryGallery';
 import { products } from '../../data/products';
 import { plumbingCategories } from '../../data/plumbingCategories';
 import { typo } from '../common/productFormat';
+import { navigate } from '../../router';
 
-const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
 const detailCard = 'bg-white rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 md:p-8 shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-white';
 
 /**
@@ -23,55 +22,24 @@ const detailCard = 'bg-white rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 md:p-8 
  *    product detail, single rotating services card, dedicated services listing.
  *  - Plumbing & Sanitary: 6 organized categories, 10-product vertical gallery.
  */
-export default function ProductView({ division }) {
-  const [productId, setProductId] = useState(null);
-  const [subId, setSubId] = useState(null);
-  const [viewingServices, setViewingServices] = useState(false);
-  const [plumbingCatId, setPlumbingCatId] = useState(null);
-
-  useEffect(() => {
-    const onPop = (e) => {
-      setProductId(e.state?.product ?? null);
-      setSubId(e.state?.sub ?? null);
-      setViewingServices(e.state?.services ?? false);
-      setPlumbingCatId(e.state?.plumbingCat ?? null);
-      toTop();
-    };
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, []);
-
-  const go = (state) => {
-    window.history.pushState({ solution: division.id, ...state }, '');
-    setProductId(state.product ?? null);
-    setSubId(state.sub ?? null);
-    setViewingServices(state.services ?? false);
-    setPlumbingCatId(state.plumbingCat ?? null);
-    toTop();
-  };
-
-  const handleBackToProducts = () => {
-    if (subId) {
-      go({ product: productId, sub: null });
-    } else {
-      go({ product: null, services: false, plumbingCat: null });
-    }
-  };
+export default function ProductView({ division, route }) {
+  // The URL (via `route`) is the single source of truth: nothing is kept in
+  // local state, so reloads, deep links and the browser back button all agree.
+  const { view, productId, subId, categoryId } = route;
+  const open = (extra) =>
+    navigate({ type: 'division', divisionId: division.id, view: 'list', ...extra });
 
   // -------------------------------------------------------------
   // 1. PLUMBING & SANITARY DIVISION LOGIC
   // -------------------------------------------------------------
   if (division.id === 'plumbing-sanitary') {
     // If a plumbing category is selected, display its 10 vertical products
-    if (plumbingCatId) {
-      const activeCategory = plumbingCategories.find((c) => c.id === plumbingCatId) || plumbingCategories[0];
+    if (view === 'category') {
+      const activeCategory = plumbingCategories.find((c) => c.id === categoryId) || plumbingCategories[0];
       return (
         <section id="products" aria-labelledby="products-heading" className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]">
           <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
-            <PlumbingCategoryGallery
-              category={activeCategory}
-              onBack={() => go({ plumbingCat: null })}
-            />
+            <PlumbingCategoryGallery category={activeCategory} />
           </div>
         </section>
       );
@@ -82,6 +50,7 @@ export default function ProductView({ division }) {
       <section id="products" aria-labelledby="products-heading" className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]">
         <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
           <div className="mb-6 sm:mb-8 text-left">
+            <BackButton label="" className="mb-5" />
             <h2 id="products-heading" className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 tracking-tight">
               {division.shortName}
             </h2>
@@ -99,7 +68,7 @@ export default function ProductView({ division }) {
               <ProductListItem
                 key={cat.id}
                 product={cat}
-                onSelect={(id) => go({ plumbingCat: id })}
+                onSelect={(id) => open({ view: 'category', categoryId: id })}
                 priority={index === 0}
               />
             ))}
@@ -114,11 +83,11 @@ export default function ProductView({ division }) {
   // -------------------------------------------------------------
 
   // Dedicated Services Listing View
-  if (viewingServices) {
+  if (view === 'services') {
     return (
       <section id="products" aria-labelledby="products-heading" className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]">
         <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
-          <ServicesListingView onBack={() => go({ services: false })} />
+          <ServicesListingView />
         </div>
       </section>
     );
@@ -130,6 +99,7 @@ export default function ProductView({ division }) {
 
   let heading = (
     <>
+      <BackButton label="" className="mb-5" />
       <h2 id="products-heading" className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 tracking-tight">
         {division.shortName}
       </h2>
@@ -152,7 +122,7 @@ export default function ProductView({ division }) {
         <ProductListItem
           key={p.id}
           product={p}
-          onSelect={(id) => go({ product: id })}
+          onSelect={(id) => open({ view: 'product', productId: id })}
           priority={index === 0}
         />
       ))}
@@ -162,16 +132,8 @@ export default function ProductView({ division }) {
   if (product) {
     heading = (
       <>
-        {/* Back Button */}
         <div className="mb-4">
-          <button
-            type="button"
-            onClick={handleBackToProducts}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-navy-900 border border-slate-200/80 shadow-sm hover:bg-slate-50 font-semibold text-xs sm:text-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-          >
-            <ArrowLeft size={15} />
-            <span>Back to Products</span>
-          </button>
+          <BackButton label="" />
         </div>
 
         <h1 id="products-heading" className={typo.title}>
@@ -193,14 +155,7 @@ export default function ProductView({ division }) {
       heading = (
         <>
           <div className="mb-4">
-            <button
-              type="button"
-              onClick={() => go({ product: product.id, sub: null })}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-navy-900 border border-slate-200/80 shadow-sm hover:bg-slate-50 font-semibold text-xs sm:text-sm transition-all"
-            >
-              <ArrowLeft size={15} />
-              <span>Back to {product.name}</span>
-            </button>
+            <BackButton label={`Back to ${product.name}`} />
           </div>
           <h1 id="products-heading" className={typo.title}>{sub.name}</h1>
         </>
@@ -214,7 +169,7 @@ export default function ProductView({ division }) {
       body = (
         <div className="flex flex-col gap-4 sm:gap-6">
           {product.subcategories.map((s) => (
-            <SubcategoryCard key={s.id} item={s} onSelect={(id) => go({ product: product.id, sub: id })} />
+            <SubcategoryCard key={s.id} item={s} onSelect={(id) => open({ view: 'sub', productId: product.id, subId: id })} />
           ))}
         </div>
       );
@@ -237,7 +192,7 @@ export default function ProductView({ division }) {
 
         {/* SINGLE MAIN SERVICES CARD WITH ROTATING IMAGES (Only when on product list) */}
         {!product && division.id === 'royal-birdnet' && (
-          <ServicesSection onOpenServices={() => go({ services: true })} />
+          <ServicesSection onOpenServices={() => open({ view: 'services' })} />
         )}
       </div>
     </section>

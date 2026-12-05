@@ -1,4 +1,5 @@
-import { ArrowLeft, MessageCircle, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import BackButton from '../common/BackButton';
+import { MessageCircle, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { royalBirdnetServices } from '../../data/services';
 import { getServiceInquiryUrl } from '../../utils/whatsapp';
 
@@ -8,7 +9,7 @@ import { getServiceInquiryUrl } from '../../utils/whatsapp';
  * Each card features a prominent service image, clear title, rich description,
  * key highlights, and direct WhatsApp inquiry button.
  */
-export default function ServicesListingView({ onBack }) {
+export default function ServicesListingView() {
   // Display 5 premium individual services as requested
   const displayServices = royalBirdnetServices.slice(0, 5);
 
@@ -16,14 +17,7 @@ export default function ServicesListingView({ onBack }) {
     <div className="w-full">
       {/* Back Button & Navigation Header */}
       <div className="mb-6 sm:mb-8 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-navy-900 border border-slate-200/80 shadow-sm hover:bg-slate-50 hover:border-slate-300 font-semibold text-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-        >
-          <ArrowLeft size={16} />
-          <span>Back to Products</span>
-        </button>
+        <BackButton label="" />
       </div>
 
       {/* View Header */}

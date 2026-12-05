@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { divisions } from '../../data/solutions';
+import { useRoute } from '../../router';
 
 const links = [
   { id: 'home', label: 'Home' },
@@ -14,8 +15,16 @@ export default function Navbar({
   inProductView = false
 }) {
   const [active, setActive] = useState('home');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const { hash } = useRoute();
+
+  // Menus are tied to the hash they were opened on, so any navigation
+  // (link, card, browser back/forward) closes them without an effect.
+  const [menuHash, setMenuHash] = useState(null);
+  const [dropdownHash, setDropdownHash] = useState(null);
+  const menuOpen = menuHash === hash;
+  const dropdownOpen = dropdownHash === hash;
+  const setMenuOpen = (v) => setMenuHash((prev) => ((typeof v === 'function' ? v(prev === hash) : v) ? hash : null));
+  const setDropdownOpen = (v) => setDropdownHash((prev) => ((typeof v === 'function' ? v(prev === hash) : v) ? hash : null));
 
   const navbarRef = useRef(null);
   const dropdownRef = useRef(null);
@@ -95,30 +104,39 @@ export default function Navbar({
         navbarRef.current &&
         !navbarRef.current.contains(e.target)
       ) {
-        setMenuOpen(false);
+        setMenuHash(null);
       }
 
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(e.target)
       ) {
-        setDropdownOpen(false);
+        setDropdownHash(null);
       }
     };
 
     const handleEscape = (e) => {
       if (e.key === 'Escape') {
-        setMenuOpen(false);
-        setDropdownOpen(false);
+        setMenuHash(null);
+        setDropdownHash(null);
       }
     };
 
-    document.addEventListener('mousedown', handleOutsideClick);
+    // Close the mobile menu when the viewport grows to the desktop layout
+    const mq = window.matchMedia('(min-width: 768px)');
+    const handleBreakpoint = (e) => {
+      if (e.matches) setMenuHash(null);
+      else setDropdownHash(null);
+    };
+
+    document.addEventListener('pointerdown', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
+    mq.addEventListener('change', handleBreakpoint);
 
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('pointerdown', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
+      mq.removeEventListener('change', handleBreakpoint);
     };
   }, []);
 
@@ -179,6 +197,7 @@ export default function Navbar({
               type="button"
               onClick={() => setDropdownOpen((prev) => !prev)}
               aria-expanded={dropdownOpen}
+              aria-controls="products-menu"
               aria-haspopup="true"
               className={`relative h-full flex items-center px-1 text-xs lg:text-[13px] font-semibold uppercase tracking-[0.12em] gap-1.5 transition-colors duration-200 ${
                 active === 'solutions'
@@ -196,7 +215,7 @@ export default function Navbar({
             </button>
 
             {dropdownOpen && (
-              <ul className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-64 max-h-[70vh] overflow-y-auto bg-[#08172c] border border-white/15 rounded-lg shadow-2xl py-2 z-[110]">
+              <ul id="products-menu" className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-64 max-h-[70vh] overflow-y-auto bg-[#08172c] border border-white/15 rounded-lg shadow-2xl py-2 z-[110]">
                 {divisions.map((division) => (
                   <li key={division.id}>
                     <button
@@ -232,8 +251,12 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="p-1.5 rounded-md text-white hover:text-[#f0b429] hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f0b429]"
+            onClick={() => {
+              setDropdownOpen(false);
+              setMenuOpen((prev) => !prev);
+            }}
+            aria-controls="mobile-menu"
+            className="p-2 -mr-2 rounded-md text-white hover:text-[#f0b429] hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f0b429]"
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
           >
@@ -245,8 +268,9 @@ export default function Navbar({
       {/* Mobile Menu Dropdown */}
       {menuOpen && (
         <nav
+          id="mobile-menu"
           aria-label="Mobile navigation"
-          className="md:hidden w-full bg-[#08172c] border-t border-white/10 shadow-2xl px-5 py-4 space-y-1.5 max-h-[75vh] overflow-y-auto"
+          className="md:hidden absolute top-full inset-x-0 bg-[#08172c] border-t border-white/10 shadow-2xl px-5 py-4 space-y-1.5 max-h-[calc(100vh-3.5rem)] overflow-y-auto overscroll-contain"
         >
           {links.map((link) => (
             <a
@@ -272,7 +296,7 @@ export default function Navbar({
               key={division.id}
               type="button"
               onClick={() => pickSolution(division.id)}
-              className="w-full text-left px-5 py-2.5 text-xs font-medium text-slate-200 hover:text-[#f0b429] hover:bg-white/5 rounded-lg transition-colors"
+              className="w-full text-left px-5 py-3 text-xs font-medium text-slate-200 hover:text-[#f0b429] hover:bg-white/5 rounded-lg transition-colors"
             >
               {division.shortName}
             </button>

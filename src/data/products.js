@@ -217,8 +217,8 @@ export const products = [
       "Ready-Made Bird Net Sizes": [
         "8 FT × 6 FT",
         "8 FT × 12 FT",
-        "10 FT × 6 FT",
-        "10 FT × 8 FT",
+        "6 FT × 10 FT",
+        "8 FT × 10 FT",
         "10 FT × 10 FT",
         "10 FT × 12 FT",
         "10 FT × 15 FT",
@@ -506,8 +506,8 @@ export const products = [
     name: "Fiberglass Mesh (Adhesive / Non Adhesive)",
     category: "Fiberglass Mesh (Adhesive / Non Adhesive)",
     shortDescription: "Alkali-resistant woven fiberglass mesh that reinforces walls and helps prevent cracks in construction work.",
-    image: "/images/fibreglassout.webp",
-    detailImage: "/images/fibreglassout.webp",
+    image: "/images/fibreglass123.jpeg",
+    detailImage: "/images/fibreglass123.jpeg",
     images: ["/images/fibreglassin.webp"],
     fullDescription: "Fiberglass Mesh is a strong and durable reinforcement material designed for various construction applications. Made from woven fiberglass fabric with an alkali-resistant coating, it provides excellent strength, stability, and protection against wall cracks.\n\nIt is widely used in wall reinforcement, external wall insulation, roof waterproofing, and other construction projects.",
     features: [
