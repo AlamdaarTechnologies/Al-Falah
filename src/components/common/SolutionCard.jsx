@@ -35,7 +35,7 @@ export default function SolutionCard({ division, isOpen, onToggle, index, total 
       />
 
       {/* bottom-up navy fade keeps the text readable on any photo */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a1a3a] via-[#0a1a3a]/80 via-45% to-transparent to-70%" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a1a3a]/85 via-[#0a1a3a]/45 via-40% to-transparent to-65%" />
 
       <div className="absolute inset-x-0 bottom-0 p-5 text-left sm:p-7">
         <h3 title={title} className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
