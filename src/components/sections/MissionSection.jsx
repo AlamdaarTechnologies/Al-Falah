@@ -1,21 +1,16 @@
 import {
   Target,
   Lightbulb,
-  BadgeCheck,
-  Handshake,
-  Smile,
-  Tag,
-  ShieldCheck,
-  TrendingUp,
+  Gem,
 } from 'lucide-react';
 
 const values = [
-  { title: 'Quality First', desc: 'Providing reliable products that deliver value.', icon: BadgeCheck },
-  { title: 'Trust & Honesty', desc: 'Building relationships through transparency and integrity.', icon: Handshake },
-  { title: 'Customer Satisfaction', desc: 'Understanding and prioritising customer needs.', icon: Smile },
-  { title: 'Competitive Pricing', desc: 'Offering quality products at fair prices.', icon: Tag },
-  { title: 'Reliability', desc: 'Delivering dependable products and consistent service.', icon: ShieldCheck },
-  { title: 'Continuous Growth', desc: 'Improving our products, services and business every day.', icon: TrendingUp },
+  { title: 'Quality First', desc: 'Providing reliable products that deliver value.' },
+  { title: 'Trust & Honesty', desc: 'Building relationships through transparency and integrity.' },
+  { title: 'Customer Satisfaction', desc: 'Understanding and prioritising customer needs.' },
+  { title: 'Competitive Pricing', desc: 'Offering quality products at fair prices.' },
+  { title: 'Reliability', desc: 'Delivering dependable products and consistent service.' },
+  { title: 'Continuous Growth', desc: 'Improving our products, services and business every day.' },
 ];
 
 // Coloured strip + icon, small "OUR" label, large heading, text.
@@ -53,7 +48,7 @@ function OurHeading({ word, labelColor = 'text-teal-600' }) {
 
 export default function MissionSection() {
   return (
-    <section id="mission" className="bg-[#F4F8F7] py-16 sm:py-20 lg:py-24">
+    <section id="mission" className="section-tint py-16 sm:py-20 lg:py-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-teal-600/30">
         {blocks.map((b) => {
           const Icon = b.icon;
@@ -79,42 +74,28 @@ export default function MissionSection() {
           );
         })}
 
-        {/* Values: vertical blocks matching Mission & Vision */}
-        <div id="values" className="pt-10 sm:pt-14">
-          <div className="flex gap-5 sm:gap-8 lg:gap-10">
-            <div
-              aria-hidden="true"
-              className="bg-[#08777A] w-14 sm:w-20 lg:w-24 shrink-0 rounded-sm"
-            />
-            <div className="min-w-0 flex-1">
-              <OurHeading word="Values" labelColor="text-[#08777A]" />
-            </div>
+        {/* Values: single continuous vertical icon block on the left, all values stacked on the right */}
+        <div id="values" className="flex gap-5 sm:gap-8 lg:gap-10 pt-10 sm:pt-14">
+          <div className="bg-[#08777A] w-14 sm:w-20 lg:w-24 shrink-0 flex items-start justify-center pt-5 sm:pt-7 rounded-sm">
+            <Gem aria-hidden="true" className="w-7 h-7 sm:w-10 sm:h-10 text-white" />
           </div>
 
-          <ul className="mt-8 sm:mt-10 divide-y divide-[#08777A]/20">
-            {values.map((v) => {
-              const Icon = v.icon;
-              return (
-                <li
-                  key={v.title}
-                  className="flex gap-5 sm:gap-8 lg:gap-10 py-6 sm:py-8 first:pt-0 last:pb-0"
-                >
-                  <div className="bg-[#08777A] w-14 sm:w-20 lg:w-24 shrink-0 flex items-start justify-center py-4 sm:py-5 rounded-sm">
-                    <Icon aria-hidden="true" className="w-7 h-7 sm:w-9 sm:h-9 text-white" />
-                  </div>
+          <div className="min-w-0 flex-1">
+            <OurHeading word="Values" labelColor="text-[#08777A]" />
 
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-xl sm:text-2xl lg:text-[1.75rem] font-black uppercase tracking-tight text-navy-900 leading-tight">
-                      {v.title}
-                    </h3>
-                    <p className="mt-1.5 sm:mt-2 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
-                      {v.desc}
-                    </p>
-                  </div>
+            <ul className="mt-6 sm:mt-8 space-y-5 sm:space-y-6">
+              {values.map((v) => (
+                <li key={v.title}>
+                  <h3 className="text-base sm:text-lg lg:text-xl font-black uppercase tracking-tight text-navy-900 leading-tight">
+                    {v.title}
+                  </h3>
+                  <p className="mt-1 sm:mt-1.5 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600">
+                    {v.desc}
+                  </p>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

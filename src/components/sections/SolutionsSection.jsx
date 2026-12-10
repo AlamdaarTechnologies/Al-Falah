@@ -5,7 +5,7 @@ export default function SolutionsSection({ onSelect }) {
   return (
     <section
       id="solutions"
-      className="py-16 sm:py-24 bg-transparent border-t border-slate-200/80 relative"
+      className="py-16 sm:py-24 bg-transparent relative"
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-10 lg:px-12">
         {/* Header with clean eye-soothing hierarchy */}

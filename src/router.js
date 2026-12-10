@@ -22,7 +22,7 @@ import { plumbingCategories } from './data/plumbingCategories';
  * history never fills with stale detail pages.
  */
 
-const SECTIONS = ['home', 'about', 'mission', 'solutions', 'inquiry', 'contact'];
+const SECTIONS = ['home', 'about', 'mission', 'solutions', 'contact'];
 
 // ---------------------------------------------------------------- parsing --
 

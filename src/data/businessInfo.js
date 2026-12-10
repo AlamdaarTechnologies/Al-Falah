@@ -9,8 +9,8 @@ export const businessInfo = {
   tagline: "Fibre Mesh & Plumbing Sanitary Solutions",
   subtitle: "Supplying fibre mesh, bird netting, pipes, fittings, valves and sanitary fixtures to contractors, builders, societies and homeowners.",
 
-  // WhatsApp Configuration (Replace with actual business WhatsApp number)
-  whatsappNumber: "8401742763",
+  // WhatsApp number in full international format (country code 91 + 10 digits)
+  whatsappNumber: "918401742763",
   displayWhatsapp: "+91 8401742763",
 
   // Phone & Direct Inquiries

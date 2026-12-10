@@ -24,6 +24,13 @@ export const LABEL_RE = /^([^:\n]{1,30}):\s+(\S[\s\S]*)$/;
 // A single value up to this length is shown on the same line as its label.
 export const INLINE_MAX = 80;
 
+/** Plumbing photo panel: one square, edge-to-edge frame for every product photo. */
+export const photoPanel = 'relative w-full aspect-square bg-slate-100 overflow-hidden';
+export const photoImg = 'h-full w-full object-cover';
+
+/** Page title scale shared by every listing and category page. */
+export const pageHeading = 'text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 tracking-tight';
+
 /**
  * Turns any supported specification shape into a flat list of rows:
  *  - { Key: "value" | ["a","b"] }                      (key/value object)
@@ -54,6 +61,3 @@ export function normalizeSpecs(specs) {
   }
   return [];
 }
-
-/** Inquiry button: text pinned to 16px to match the typography policy. */
-export const inquiryButtonClass = 'font-bold shadow-md hover:shadow-lg rounded-xl !text-[16px]';

@@ -48,6 +48,6 @@
   <ellipse cx="400" cy="410" rx="18" ry="7" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="3 2" transform="rotate(-25 400 410)"/>
 
   <!-- Top Banner Tag -->
-  <rect x="30" y="30" width="180" height="40" rx="10" fill="#142d50" opacity="0.9"/>
-  <text x="120" y="56" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1">CRICKET NET</text>
+  <rect x="110" y="30" width="180" height="40" rx="10" fill="#142d50" opacity="0.9"/>
+  <text x="200" y="56" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1">CRICKET NET</text>
 </svg>

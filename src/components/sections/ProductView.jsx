@@ -1,3 +1,4 @@
+
 import BackButton from '../common/BackButton';
 import ProductListItem from '../common/ProductListItem';
 import ProductDetail from '../common/ProductDetail';
@@ -10,8 +11,12 @@ import ServicesListingView from './ServicesListingView';
 import PlumbingCategoryGallery from './PlumbingCategoryGallery';
 import { products } from '../../data/products';
 import { plumbingCategories } from '../../data/plumbingCategories';
-import { typo } from '../common/productFormat';
+import { typo, pageHeading } from '../common/productFormat';
 import { navigate } from '../../router';
+
+// In a 2-column grid, an odd last card sits centred under the pair above it.
+const lastCardCentred =
+  'sm:[&:last-child:nth-child(odd)]:col-span-2 sm:[&:last-child:nth-child(odd)]:justify-self-center sm:[&:last-child:nth-child(odd)]:w-[calc(50%-0.75rem)]';
 
 const detailCard = 'bg-white rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 md:p-8 shadow-[0_15px_35px_rgba(0,0,0,0.06)] border border-white';
 
@@ -20,12 +25,12 @@ const detailCard = 'bg-white rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 md:p-8 
  * Supports:
  *  - Royal Bird Net: product list, Sports Net non-clickable showcase,
  *    product detail, single rotating services card, dedicated services listing.
- *  - Plumbing & Sanitary: 6 organized categories, 10-product vertical gallery.
+ *  - Plumbing & Sanitary: category cards, each opening a vertical product gallery.
  */
 export default function ProductView({ division, route }) {
-  // The URL (via `route`) is the single source of truth: nothing is kept in
-  // local state, so reloads, deep links and the browser back button all agree.
+  // The URL (via `route`) is the single source of truth.
   const { view, productId, subId, categoryId } = route;
+
   const open = (extra) =>
     navigate({ type: 'division', divisionId: division.id, view: 'list', ...extra });
 
@@ -33,11 +38,18 @@ export default function ProductView({ division, route }) {
   // 1. PLUMBING & SANITARY DIVISION LOGIC
   // -------------------------------------------------------------
   if (division.id === 'plumbing-sanitary') {
-    // If a plumbing category is selected, display its 10 vertical products
+
+    // Selected Plumbing Category
     if (view === 'category') {
-      const activeCategory = plumbingCategories.find((c) => c.id === categoryId) || plumbingCategories[0];
+      const activeCategory =
+        plumbingCategories.find((c) => c.id === categoryId) || plumbingCategories[0];
+
       return (
-        <section id="products" aria-labelledby="products-heading" className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]">
+        <section
+          id="products"
+          aria-labelledby="products-heading"
+          className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]"
+        >
           <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
             <PlumbingCategoryGallery category={activeCategory} />
           </div>
@@ -45,24 +57,38 @@ export default function ProductView({ division, route }) {
       );
     }
 
-    // Default Plumbing Main Page: Display all 6 categories in exact order
+    // Plumbing Main Page
     return (
-      <section id="products" aria-labelledby="products-heading" className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]">
+      <section
+        id="products"
+        aria-labelledby="products-heading"
+        className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]"
+      >
         <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
+
           <div className="mb-6 sm:mb-8 text-left">
             <BackButton label="" className="mb-5" />
-            <h2 id="products-heading" className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 tracking-tight">
+
+            <h2
+              id="products-heading"
+              className={pageHeading}
+            >
               {division.shortName}
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-              {division.tagline || 'Certified CPVC/UPVC pipes, precision MAF series, Joint Plus couplings, and complete sanitary accessories.'}
-            </p>
+
+            {/* Updated short description - matching Royal Bird Net */}
+            {division.tagline && (
+              <p className={`mt-3 border-l-[3px] border-gold-400 pl-3 max-w-3xl ${typo.description}`}>
+                {division.tagline}
+              </p>
+            )}
+
             <p className="mt-4 text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400">
               Product Categories ({plumbingCategories.length})
             </p>
           </div>
 
-          {/* 6 Category Cards Grid — exact same card style as Royal Bird Net */}
+          {/* Category cards grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {plumbingCategories.map((cat, index) => (
               <ProductListItem
@@ -70,6 +96,7 @@ export default function ProductView({ division, route }) {
                 product={cat}
                 onSelect={(id) => open({ view: 'category', categoryId: id })}
                 priority={index === 0}
+                className={lastCardCentred}
               />
             ))}
           </div>
@@ -85,7 +112,11 @@ export default function ProductView({ division, route }) {
   // Dedicated Services Listing View
   if (view === 'services') {
     return (
-      <section id="products" aria-labelledby="products-heading" className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]">
+      <section
+        id="products"
+        aria-labelledby="products-heading"
+        className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]"
+      >
         <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
           <ServicesListingView />
         </div>
@@ -100,18 +131,22 @@ export default function ProductView({ division, route }) {
   let heading = (
     <>
       <BackButton label="" className="mb-5" />
-      <h2 id="products-heading" className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 tracking-tight">
+
+      <h2
+        id="products-heading"
+        className={pageHeading}
+      >
         {division.shortName}
       </h2>
 
       {division.tagline && (
-        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+        <p className="mt-3 border-l-[3px] border-gold-400 pl-3 max-w-3xl text-sm sm:text-base text-slate-600 leading-relaxed">
           {division.tagline}
         </p>
       )}
 
-      <p className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400">
-        Available products
+      <p className="mt-4 text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400">
+        Product Categories ({list.length})
       </p>
     </>
   );
@@ -124,6 +159,7 @@ export default function ProductView({ division, route }) {
           product={p}
           onSelect={(id) => open({ view: 'product', productId: id })}
           priority={index === 0}
+          className={lastCardCentred}
         />
       ))}
     </div>
@@ -148,7 +184,7 @@ export default function ProductView({ division, route }) {
       </>
     );
 
-    // SPECIAL CASE: Sports Net -> Non-clickable vertical visual showcase
+    // SPECIAL CASE: Sports Net
     if (product.id === 'sports-net' && product.subcategories) {
       body = <SportsNetShowcase items={product.subcategories} />;
     } else if (sub) {
@@ -157,9 +193,12 @@ export default function ProductView({ division, route }) {
           <div className="mb-4">
             <BackButton label={`Back to ${product.name}`} />
           </div>
-          <h1 id="products-heading" className={typo.title}>{sub.name}</h1>
+          <h1 id="products-heading" className={typo.title}>
+            {sub.name}
+          </h1>
         </>
       );
+
       body = (
         <div className={detailCard}>
           <SubcategoryDetail parent={product} item={sub} />
@@ -169,7 +208,13 @@ export default function ProductView({ division, route }) {
       body = (
         <div className="flex flex-col gap-4 sm:gap-6">
           {product.subcategories.map((s) => (
-            <SubcategoryCard key={s.id} item={s} onSelect={(id) => open({ view: 'sub', productId: product.id, subId: id })} />
+            <SubcategoryCard
+              key={s.id}
+              item={s}
+              onSelect={(id) =>
+                open({ view: 'sub', productId: product.id, subId: id })
+              }
+            />
           ))}
         </div>
       );
@@ -185,14 +230,21 @@ export default function ProductView({ division, route }) {
   }
 
   return (
-    <section id="products" aria-labelledby="products-heading" className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]">
+    <section
+      id="products"
+      aria-labelledby="products-heading"
+      className="bg-transparent pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 min-h-[70vh]"
+    >
       <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12">
         <div className="mb-6 sm:mb-8">{heading}</div>
+
         <div className="mt-6 sm:mt-8">{body}</div>
 
-        {/* SINGLE MAIN SERVICES CARD WITH ROTATING IMAGES (Only when on product list) */}
+        {/* SINGLE MAIN SERVICES CARD WITH ROTATING IMAGES */}
         {!product && division.id === 'royal-birdnet' && (
-          <ServicesSection onOpenServices={() => open({ view: 'services' })} />
+          <ServicesSection
+            onOpenServices={() => open({ view: 'services' })}
+          />
         )}
       </div>
     </section>

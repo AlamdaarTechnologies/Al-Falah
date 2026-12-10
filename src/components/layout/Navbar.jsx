@@ -41,7 +41,6 @@ export default function Navbar({
       'about',
       'mission',
       'solutions',
-      'inquiry',
       'contact'
     ];
 
@@ -75,9 +74,7 @@ export default function Navbar({
           current = 'contact';
         }
 
-        setActive(
-          current === 'inquiry' ? 'contact' : current
-        );
+        setActive(current);
 
         ticking = false;
       });

@@ -6,19 +6,19 @@ export const royalBirdnetServices = [
   {
     id: 'bird-netting',
     name: 'Bird Netting Installation',
-    image: '/images/birdnet.webp',
+    image: '/images/birdnet.jpeg',
     description: 'Professional bird netting for balconies, terraces, warehouses and open structures.',
   },
   {
     id: 'pigeon-spike',
     name: 'Pigeon & Bird Spike Fixing',
-    image: '/images/birdspike123.webp',
+    image: '/images/birdspike123.jpeg',
     description: 'Stainless steel spike installation on ledges, parapet walls and signage to deter perching birds.',
   },
   {
     id: 'monkey-spike',
     name: 'Monkey Spike Installation',
-    image: '/images/monkey1.webp',
+    image: '/images/monkey1.jpeg',
     description: 'Heavy-duty monkey deterrent spikes for compound walls, pipelines and rooftop boundaries.',
   },
   {
@@ -30,28 +30,25 @@ export const royalBirdnetServices = [
   {
     id: 'construction-safety',
     name: 'Construction Safety Net',
-    image: '/images/construction.webp',
+    image: '/images/construction.jpeg',
     description: 'High-load safety nets for scaffolding, debris containment and fall protection at construction sites.',
   },
   {
     id: 'fiberglass-mesh',
     name: 'Fiberglass Mesh Supply',
-    image: '/images/fibreglassout.webp',
+    image: '/images/fibreglassout.jpeg',
     description: 'Supply and application of alkali-resistant fiberglass mesh for external wall plaster reinforcement.',
   },
   {
     id: 'agro-shade-net',
     name: 'Agro Shade Net',
-    image: '/images/agro.webp',
+    image: '/images/agro.jpeg',
     description: 'UV-stabilised shade nets for greenhouses, nurseries and agricultural plot protection.',
   },
   {
     id: 'garden-fencing',
     name: 'Garden & Boundary Fencing',
-    image: '/images/gardenfence (2).webp',
+    image: '/images/gardenfence (2).jpg',
     description: 'HDPE and wire fencing solutions for gardens, poultry farms and boundary demarcation.',
   },
 ];
-
-// Legacy stub kept for backward compatibility
-export const services = royalBirdnetServices;

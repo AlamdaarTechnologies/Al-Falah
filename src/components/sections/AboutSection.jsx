@@ -11,7 +11,7 @@ export default function AboutSection() {
 
         <div className="mt-4 sm:mt-6 space-y-4 sm:space-y-5 text-base sm:text-lg leading-relaxed sm:leading-8 text-navy-700 [text-wrap:pretty]">
           <p className="font-medium">
-            Welcome to Al Falah Hardware &amp; Sanitary, your trusted destination for quality hardware, sanitary and plumbing solutions.
+            Welcome to Al Falah Hardware &amp; Sanitary,
           </p>
           <p>
             We offer a wide range of reliable products at competitive prices to meet the needs of plumbers, contractors, builders, retailers and homeowners. With a commitment to quality, honest business practices and customer satisfaction, we strive to deliver value with every purchase.

@@ -31,19 +31,19 @@ export default function SolutionCard({ division, isOpen, onToggle, index, total 
         alt={division.imageAlt}
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out ${division.imageClass || 'group-hover:scale-105'}`}
       />
 
       {/* bottom-up navy fade keeps the text readable on any photo */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a1a3a] via-[#0a1a3a]/80 via-45% to-transparent to-70%" />
 
       <div className="absolute inset-x-0 bottom-0 p-5 text-left sm:p-7">
-        <h3 title={title} className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+        <h3 title={title} className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
           {title}
         </h3>
         {subtitle && (
-          <p className="mt-2 flex items-center gap-2.5 text-base font-medium leading-snug text-slate-100 sm:text-lg">
-            <span aria-hidden="true" className="h-0.5 w-6 shrink-0 rounded-full bg-teal-500" />
+          <p className="mt-2 flex items-center gap-2 text-base font-medium leading-snug text-slate-100 sm:text-lg">
+            <span aria-hidden="true" className="h-0.5 w-3 shrink-0 rounded-full bg-teal-500" />
             <span>{subtitle}</span>
           </p>
         )}

@@ -6,9 +6,6 @@ import React from 'react';
  * Supports light & dark modes, icon-only, compact and full banner variants.
  */
 export function AfEmblem({ size = 42, className = '', isLight = false }) {
-  const goldColor = isLight ? '#F2D07E' : '#D4A034';
-  const navyColor = isLight ? '#FFFFFF' : '#0B1B38';
-
   return (
     <svg 
       width={size} 

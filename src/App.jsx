@@ -5,8 +5,8 @@ import Hero from './components/sections/Hero';
 import MissionSection from './components/sections/MissionSection';
 import AboutSection from './components/sections/AboutSection';
 import SolutionsSection from './components/sections/SolutionsSection';
-import InquirySection from './components/sections/InquirySection';
 import ProductView from './components/sections/ProductView';
+import Reveal from './components/common/Reveal';
 import { divisions } from './data/solutions';
 import { useRoute, navigate, openDivision } from './router';
 
@@ -65,17 +65,13 @@ export default function App() {
 
       <main className="flex-1">
         {division ? (
-          <>
-            <ProductView key={division.id} division={division} route={route} />
-            <InquirySection solutionName={division.shortName} />
-          </>
+          <ProductView key={division.id} division={division} route={route} />
         ) : (
           <>
             <Hero />
-            <AboutSection />
-            <MissionSection />
-            <SolutionsSection onSelect={openDivision} />
-            <InquirySection />
+            <Reveal><AboutSection /></Reveal>
+            <Reveal><MissionSection /></Reveal>
+            <Reveal><SolutionsSection onSelect={openDivision} /></Reveal>
           </>
         )}
       </main>

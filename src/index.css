@@ -29,6 +29,29 @@
   }
 }
 
+@layer components {
+  /* Tinted band that fades in from, and back out to, the page background */
+  .section-tint {
+    background-image: linear-gradient(
+      to bottom,
+      #fafafa 0,
+      #f4f8f7 7rem,
+      #f4f8f7 calc(100% - 7rem),
+      #fafafa 100%
+    );
+  }
+
+  /* Scroll-in reveal: only hides content when the visitor allows motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      transition: opacity 0.8s ease-out;
+    }
+    .reveal:not(.is-visible) {
+      opacity: 0;
+    }
+  }
+}
+
 @layer base {
   /* Leave room for the sticky header when jumping to a section */
   html {

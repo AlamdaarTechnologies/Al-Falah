@@ -37,7 +37,6 @@ function NylonDetails({ description }) {
 
 export default function ProductDetail({ product }) {
   const displayImage = product.detailImage || product.image;
-  const objectPositionClass = product.id === 'fiberglass-mesh' ? 'object-top' : '';
 
   const showNylonNet = product.id === 'ss-304-anti-bird-spikes';
 
@@ -69,11 +68,11 @@ export default function ProductDetail({ product }) {
 
         {/* Main Product Image(s) */}
         <div className="md:col-span-2 min-w-0 space-y-3 md:sticky md:top-24 self-start">
-          <div className="relative rounded-[10px] overflow-hidden bg-slate-100 shadow-sm">
+          <div className="relative rounded-[10px] overflow-hidden bg-slate-50 shadow-sm flex items-center justify-center">
             <img
               src={displayImage}
               alt={product.name}
-              className={`block w-full max-w-full aspect-[4/3] object-cover ${objectPositionClass}`.trim()}
+              className="block w-full max-w-full h-auto max-h-[28rem] md:max-h-[34rem] object-contain"
               fetchPriority="high"
               decoding="async"
             />
@@ -82,11 +81,11 @@ export default function ProductDetail({ product }) {
           {/* Additional images or placeholder if specified */}
           {product.images && product.images.length > 0 ? (
             product.images.map((imgSrc, idx) => (
-              <div key={idx} className="relative rounded-[10px] overflow-hidden bg-slate-100 shadow-sm aspect-[4/3]">
+              <div key={idx} className="relative rounded-[10px] overflow-hidden bg-slate-50 shadow-sm flex items-center justify-center">
                 <img
                   src={imgSrc}
                   alt={`${product.name} ${idx + 2}`}
-                  className="block w-full max-w-full h-full object-cover"
+                  className="block w-full max-w-full h-auto max-h-[28rem] md:max-h-[34rem] object-contain"
                   loading="lazy"
                   decoding="async"
                 />
@@ -128,11 +127,11 @@ export default function ProductDetail({ product }) {
 
           <div className="mt-3 grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-8">
             {nylonImage && (
-              <div className="md:col-span-2 min-w-0 rounded-[10px] overflow-hidden bg-slate-100 shadow-sm border border-slate-100 aspect-[4/3]">
+              <div className="md:col-span-2 min-w-0 rounded-[10px] overflow-hidden bg-slate-50 shadow-sm border border-slate-100 flex items-center justify-center">
                 <img
                   src={nylonImage}
                   alt={extra.name}
-                  className="block w-full h-full max-w-full object-cover"
+                  className="block w-full h-auto max-w-full max-h-[28rem] md:max-h-[34rem] object-contain"
                   loading="lazy"
                   decoding="async"
                 />
